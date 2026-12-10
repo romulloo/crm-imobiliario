@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: crm-imobiliario-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: crm_imobiliario
+      POSTGRES_USER: dev_user
+      POSTGRES_PASSWORD: dev123
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgressql/data
+
+volumes:
+  postgres_data:
